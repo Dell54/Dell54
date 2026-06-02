@@ -1,0 +1,584 @@
+cat > /mnt/user-data/outputs/contentforge.html << 'HTMLEOF'
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ContentForge AI — Buat Konten Viral Otomatis</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0a0a0f;--bg2:#111118;--bg3:#1a1a24;--bg4:#22222e;
+  --accent:#7c3aed;--accent2:#a855f7;--accent3:#c084fc;
+  --gold:#f59e0b;--gold2:#fbbf24;
+  --green:#10b981;--red:#ef4444;--blue:#3b82f6;
+  --text:#f8fafc;--text2:#94a3b8;--text3:#64748b;
+  --border:rgba(255,255,255,0.08);--border2:rgba(124,58,237,0.3);
+  --font-head:'Syne',sans-serif;--font-body:'DM Sans',sans-serif;
+}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);min-height:100vh;overflow-x:hidden}
+nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 2rem;border-bottom:1px solid var(--border);background:rgba(10,10,15,0.95);position:sticky;top:0;z-index:100;backdrop-filter:blur(12px)}
+.logo{font-family:var(--font-head);font-size:1.4rem;font-weight:800;background:linear-gradient(135deg,var(--accent2),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-tabs{display:flex;gap:4px;background:var(--bg3);border-radius:10px;padding:4px;border:1px solid var(--border)}
+.nav-tab{padding:6px 14px;border-radius:7px;font-size:13px;font-weight:500;cursor:pointer;color:var(--text2);transition:all .2s;border:none;background:none;font-family:var(--font-body)}
+.nav-tab.active{background:var(--accent);color:#fff}
+.nav-tab:hover:not(.active){background:var(--bg4);color:var(--text)}
+.nav-right{display:flex;align-items:center;gap:10px}
+.badge-pro{background:linear-gradient(135deg,var(--gold),#f97316);color:#000;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;font-family:var(--font-head)}
+.btn-outline{border:1px solid var(--border2);color:var(--accent3);background:none;padding:7px 16px;border-radius:8px;font-size:13px;cursor:pointer;font-family:var(--font-body);transition:all .2s}
+.btn-outline:hover{background:rgba(124,58,237,0.15)}
+.page{display:none;padding:2rem;max-width:1200px;margin:0 auto}
+.page.active{display:block}
+.hero-banner{background:linear-gradient(135deg,rgba(124,58,237,0.2),rgba(168,85,247,0.1));border:1px solid var(--border2);border-radius:16px;padding:2rem;margin-bottom:2rem;display:flex;align-items:center;justify-content:space-between;gap:2rem}
+.hero-text h1{font-family:var(--font-head);font-size:1.8rem;font-weight:800;line-height:1.2;margin-bottom:.5rem}
+.hero-text h1 span{background:linear-gradient(135deg,var(--accent2),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-text p{color:var(--text2);font-size:.95rem;line-height:1.6}
+.hero-stats{display:flex;gap:2rem}
+.stat-item{text-align:center}
+.stat-num{font-family:var(--font-head);font-size:1.8rem;font-weight:800;color:var(--accent3)}
+.stat-label{font-size:12px;color:var(--text3)}
+.creator-layout{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.panel{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:1.5rem}
+.panel-title{font-family:var(--font-head);font-size:.95rem;font-weight:700;margin-bottom:1rem;color:var(--text);display:flex;align-items:center;gap:8px}
+.panel-title i{color:var(--accent3)}
+label{font-size:13px;color:var(--text2);display:block;margin-bottom:6px;margin-top:12px}
+label:first-of-type{margin-top:0}
+textarea,input,select{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:9px;color:var(--text);padding:10px 12px;font-size:14px;font-family:var(--font-body);outline:none;transition:border .2s;resize:vertical}
+textarea:focus,input:focus,select:focus{border-color:var(--accent)}
+textarea{min-height:90px}
+select option{background:var(--bg3)}
+.style-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.style-card{background:var(--bg3);border:2px solid var(--border);border-radius:10px;padding:10px 6px;text-align:center;cursor:pointer;transition:all .2s}
+.style-card:hover,.style-card.active{border-color:var(--accent);background:rgba(124,58,237,0.15)}
+.style-card .style-icon{font-size:22px;margin-bottom:4px}
+.style-card span{font-size:11px;color:var(--text2)}
+.style-card.active span{color:var(--accent3)}
+.btn-generate{width:100%;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;padding:13px;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;font-family:var(--font-head);transition:all .2s;margin-top:1.2rem;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-generate:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(124,58,237,0.4)}
+.btn-generate:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.format-tabs{display:flex;gap:6px;margin-bottom:1rem}
+.fmt-tab{padding:6px 14px;border-radius:7px;font-size:13px;cursor:pointer;border:1px solid var(--border);background:none;color:var(--text2);transition:all .2s;font-family:var(--font-body)}
+.fmt-tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.preview-area{min-height:300px;display:flex;align-items:center;justify-content:center;background:var(--bg3);border-radius:10px;border:1px dashed var(--border2);position:relative;overflow:hidden}
+.preview-placeholder{text-align:center;color:var(--text3)}
+.preview-placeholder i{font-size:3rem;margin-bottom:1rem;display:block}
+.carousel-preview{width:100%;padding:1rem}
+.slide{background:var(--bg4);border-radius:12px;padding:1.5rem;margin-bottom:10px;border-left:3px solid var(--accent)}
+.slide-num{font-size:11px;color:var(--accent3);font-weight:600;margin-bottom:6px}
+.slide-title{font-family:var(--font-head);font-size:1rem;font-weight:700;margin-bottom:6px}
+.slide-body{font-size:13px;color:var(--text2);line-height:1.5}
+.slide-emoji{font-size:1.5rem;margin-bottom:8px}
+.loading{display:flex;flex-direction:column;align-items:center;gap:1rem}
+.spinner{width:40px;height:40px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.progress-bar{width:200px;height:4px;background:var(--border);border-radius:4px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--gold));animation:progress 2s ease-in-out infinite}
+@keyframes progress{0%{width:0%;margin-left:0}50%{width:60%}100%{width:100%;margin-left:100%}}
+.tag{display:inline-block;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:500;margin:3px}
+.tag-purple{background:rgba(124,58,237,0.2);color:var(--accent3);border:1px solid rgba(124,58,237,0.3)}
+.tag-gold{background:rgba(245,158,11,0.15);color:var(--gold2);border:1px solid rgba(245,158,11,0.3)}
+.tag-green{background:rgba(16,185,129,0.15);color:#34d399;border:1px solid rgba(16,185,129,0.3)}
+.section-title{font-family:var(--font-head);font-size:1.3rem;font-weight:800;margin-bottom:.3rem}
+.section-sub{color:var(--text2);font-size:.9rem;margin-bottom:1.5rem}
+.ideas-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:2rem}
+.idea-card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:1.2rem;cursor:pointer;transition:all .2s;position:relative;overflow:hidden}
+.idea-card:hover{border-color:var(--border2);transform:translateY(-2px)}
+.idea-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.idea-card.hot::before{background:linear-gradient(90deg,#ef4444,#f97316)}
+.idea-card.trend::before{background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.idea-card.viral::before{background:linear-gradient(90deg,var(--gold),#10b981)}
+.idea-niche{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--text3);margin-bottom:6px}
+.idea-title{font-family:var(--font-head);font-size:.95rem;font-weight:700;margin-bottom:8px;line-height:1.3}
+.idea-hook{font-size:12px;color:var(--text2);line-height:1.5;margin-bottom:10px}
+.idea-meta{display:flex;align-items:center;justify-content:space-between}
+.idea-views{font-size:12px;color:var(--green);font-weight:600}
+.btn-use{background:var(--accent);color:#fff;border:none;padding:5px 12px;border-radius:6px;font-size:12px;cursor:pointer;font-family:var(--font-body);transition:all .2s}
+.btn-use:hover{background:var(--accent2)}
+.filter-row{display:flex;gap:8px;margin-bottom:1.5rem;flex-wrap:wrap}
+.filter-btn{padding:7px 16px;border-radius:20px;font-size:13px;border:1px solid var(--border);background:none;color:var(--text2);cursor:pointer;transition:all .2s;font-family:var(--font-body)}
+.filter-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.mono-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:2rem}
+.mono-card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:1.5rem;transition:all .2s}
+.mono-card:hover{border-color:var(--border2)}
+.mono-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:1rem}
+.mono-icon.purple{background:rgba(124,58,237,0.2)}
+.mono-icon.gold{background:rgba(245,158,11,0.15)}
+.mono-icon.green{background:rgba(16,185,129,0.15)}
+.mono-icon.blue{background:rgba(59,130,246,0.15)}
+.mono-title{font-family:var(--font-head);font-size:1rem;font-weight:700;margin-bottom:.5rem}
+.mono-desc{font-size:13px;color:var(--text2);line-height:1.6;margin-bottom:1rem}
+.mono-earn{font-size:13px;font-weight:600;color:var(--gold2)}
+.calculator-box{background:var(--bg2);border:1px solid var(--border2);border-radius:14px;padding:1.5rem}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.calc-result{background:var(--bg3);border-radius:10px;padding:1.2rem;text-align:center;border:1px solid rgba(16,185,129,0.3)}
+.calc-result-num{font-family:var(--font-head);font-size:2rem;font-weight:800;color:var(--green)}
+.calc-result-label{font-size:13px;color:var(--text2)}
+.aff-hero{background:linear-gradient(135deg,rgba(245,158,11,0.15),rgba(124,58,237,0.1));border:1px solid rgba(245,158,11,0.3);border-radius:16px;padding:2rem;margin-bottom:2rem;text-align:center}
+.aff-hero h2{font-family:var(--font-head);font-size:1.5rem;font-weight:800;margin-bottom:.5rem}
+.aff-link-box{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:12px 16px;display:flex;align-items:center;gap:12px;margin:1rem auto;max-width:500px}
+.aff-link-box span{flex:1;font-size:14px;color:var(--accent3);font-family:monospace}
+.copy-btn{background:var(--accent);color:#fff;border:none;padding:6px 14px;border-radius:7px;font-size:13px;cursor:pointer;font-family:var(--font-body);white-space:nowrap}
+.aff-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:2rem}
+.aff-stat{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:1.2rem;text-align:center}
+.aff-stat-num{font-family:var(--font-head);font-size:1.5rem;font-weight:800}
+.aff-stat-label{font-size:12px;color:var(--text3);margin-top:4px}
+.aff-tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:2rem}
+.tier-card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:1.5rem;text-align:center;position:relative}
+.tier-card.featured{border-color:var(--gold);background:rgba(245,158,11,0.05)}
+.tier-badge{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--gold),#f97316);color:#000;font-size:11px;font-weight:700;padding:3px 12px;border-radius:20px;white-space:nowrap;font-family:var(--font-head)}
+.tier-name{font-family:var(--font-head);font-size:1rem;font-weight:700;margin-bottom:.3rem}
+.tier-commission{font-family:var(--font-head);font-size:2.2rem;font-weight:800;color:var(--gold2);margin-bottom:.3rem}
+.tier-desc{font-size:12px;color:var(--text2);line-height:1.5}
+.tier-req{font-size:12px;color:var(--text3);margin-top:.5rem}
+.withdraw-panel{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:1.5rem}
+.bank-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:1rem}
+.bank-item{background:var(--bg3);border:2px solid var(--border);border-radius:9px;padding:8px;text-align:center;cursor:pointer;transition:all .2s}
+.bank-item:hover,.bank-item.sel{border-color:var(--accent)}
+.bank-item span{font-size:11px;color:var(--text2);display:block;margin-top:4px}
+.bank-logo{font-size:14px;font-weight:800}
+.ewallet-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:1rem}
+.ew-item{background:var(--bg3);border:2px solid var(--border);border-radius:9px;padding:8px 6px;text-align:center;cursor:pointer;transition:all .2s}
+.ew-item:hover,.ew-item.sel{border-color:var(--accent)}
+.ew-logo{font-size:13px;font-weight:800}
+.ew-item span{font-size:10px;color:var(--text2);display:block;margin-top:3px}
+.btn-withdraw{background:linear-gradient(135deg,var(--green),#059669);color:#fff;border:none;padding:12px 24px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;font-family:var(--font-head);display:flex;align-items:center;gap:8px;margin-top:1rem;transition:all .2s}
+.btn-withdraw:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(16,185,129,0.3)}
+.balance-row{display:flex;align-items:center;justify-content:space-between;background:var(--bg3);border-radius:10px;padding:12px 16px;margin-bottom:1rem}
+.balance-label{font-size:13px;color:var(--text2)}
+.balance-amount{font-family:var(--font-head);font-size:1.3rem;font-weight:800;color:var(--green)}
+.toast{position:fixed;bottom:24px;right:24px;background:var(--bg2);border:1px solid var(--green);color:var(--text);padding:12px 20px;border-radius:10px;font-size:14px;z-index:9999;display:none;align-items:center;gap:8px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.toast.show{display:flex}
+.divider{height:1px;background:var(--border);margin:1.5rem 0}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--bg4);border-radius:3px}
+@media(max-width:768px){
+  .creator-layout{grid-template-columns:1fr}
+  .ideas-grid{grid-template-columns:1fr 1fr}
+  .mono-grid{grid-template-columns:1fr 1fr}
+  .aff-stats{grid-template-columns:1fr 1fr}
+  .aff-tiers{grid-template-columns:1fr}
+  .hero-banner{flex-direction:column}
+  .hero-stats{gap:1rem}
+  nav{flex-wrap:wrap;gap:.5rem}
+  .nav-tabs{order:3;width:100%}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">⚡ ContentForge AI</div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showPage('create',this)"><i class="ti ti-wand"></i> Buat Konten</button>
+    <button class="nav-tab" onclick="showPage('viral',this)"><i class="ti ti-flame"></i> Ide Viral</button>
+    <button class="nav-tab" onclick="showPage('monetize',this)"><i class="ti ti-coin"></i> Monetisasi</button>
+    <button class="nav-tab" onclick="showPage('affiliate',this)"><i class="ti ti-users"></i> Afiliasi</button>
+  </div>
+  <div class="nav-right">
+    <span class="badge-pro">PRO</span>
+    <button class="btn-outline"><i class="ti ti-user"></i> Akun</button>
+  </div>
+</nav>
+
+<!-- PAGE: CREATE -->
+<div class="page active" id="page-create">
+  <div class="hero-banner">
+    <div class="hero-text">
+      <h1>Buat Konten <span>Viral</span><br>dalam Hitungan Detik</h1>
+      <p>Masukkan ide — AI ubah jadi carousel, video script, atau<br>konten media sosial dengan berbagai style artistik.</p>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><div class="stat-num">50K+</div><div class="stat-label">Konten dibuat</div></div>
+      <div class="stat-item"><div class="stat-num">98%</div><div class="stat-label">Tingkat viral</div></div>
+      <div class="stat-item"><div class="stat-num">12 Style</div><div class="stat-label">Tersedia</div></div>
+    </div>
+  </div>
+  <div class="creator-layout">
+    <div class="panel">
+      <div class="panel-title"><i class="ti ti-pencil"></i> Input Konten</div>
+      <div class="format-tabs">
+        <button class="fmt-tab active" onclick="setFmt(this,'carousel')">Carousel</button>
+        <button class="fmt-tab" onclick="setFmt(this,'video')">Video Script</button>
+        <button class="fmt-tab" onclick="setFmt(this,'reels')">Reels Hook</button>
+        <button class="fmt-tab" onclick="setFmt(this,'caption')">Caption</button>
+      </div>
+      <label>Ide / Topik Konten</label>
+      <textarea id="content-idea" placeholder="Contoh: 5 cara menghasilkan uang dari TikTok untuk pemula, tips diet sehat usia 30an, cara investasi saham modal Rp 100rb..."></textarea>
+      <label>Target Platform</label>
+      <select id="platform">
+        <option>Instagram</option><option>TikTok</option><option>LinkedIn</option>
+        <option>YouTube Shorts</option><option>Twitter/X</option>
+      </select>
+      <label>Target Audiens</label>
+      <select id="audience">
+        <option>Milenial (25-35 tahun)</option><option>Gen Z (18-24 tahun)</option>
+        <option>Profesional / Pebisnis</option><option>Ibu Rumah Tangga</option>
+        <option>Pelajar / Mahasiswa</option>
+      </select>
+      <label>Tone</label>
+      <select id="tone">
+        <option>Informatif & Edukatif</option><option>Santai & Relatable</option>
+        <option>Motivasi & Inspiratif</option><option>Lucu & Entertaining</option>
+        <option>Profesional & Serius</option>
+      </select>
+      <label>Pilih Style Visual</label>
+      <div class="style-grid">
+        <div class="style-card active" onclick="selectStyle(this)"><div class="style-icon">🎨</div><span>Clay Art</span></div>
+        <div class="style-card" onclick="selectStyle(this)"><div class="style-icon">✏️</div><span>Doodle</span></div>
+        <div class="style-card" onclick="selectStyle(this)"><div class="style-icon">🌸</div><span>Anime</span></div>
+        <div class="style-card" onclick="selectStyle(this)"><div class="style-icon">🎬</div><span>Animasi</span></div>
+        <div class="style-card" onclick="selectStyle(this)"><div class="style-icon">🦸</div><span>Kartun</span></div>
+        <div class="style-card" onclick="selectStyle(this)"><div class="style-icon">🖼️</div><span>Fine Art</span></div>
+        <div class="style-card" onclick="selectStyle(this)"><div class="style-icon">📸</div><span>Photorealistic</span></div>
+        <div class="style-card" onclick="selectStyle(this)"><div class="style-icon">🌊</div><span>Watercolor</span></div>
+      </div>
+      <button class="btn-generate" id="gen-btn" onclick="generateContent()">
+        <i class="ti ti-sparkles"></i> Generate Konten AI
+      </button>
+    </div>
+    <div class="panel">
+      <div class="panel-title"><i class="ti ti-eye"></i> Preview & Hasil</div>
+      <div class="preview-area" id="preview-area">
+        <div class="preview-placeholder">
+          <i class="ti ti-layout-cards"></i>
+          <p>Konten akan muncul di sini</p>
+          <p style="font-size:12px;margin-top:6px;color:var(--text3)">Isi form di kiri dan klik Generate</p>
+        </div>
+      </div>
+      <div id="action-btns" style="display:none;margin-top:1rem;gap:8px">
+        <button onclick="regenerate()" style="flex:1;background:var(--bg3);border:1px solid var(--border);color:var(--text2);padding:9px;border-radius:8px;cursor:pointer;font-size:13px;font-family:var(--font-body)"><i class="ti ti-refresh"></i> Regenerate</button>
+        <button onclick="copyContent()" style="flex:1;background:var(--accent);border:none;color:#fff;padding:9px;border-radius:8px;cursor:pointer;font-size:13px;font-family:var(--font-body)"><i class="ti ti-copy"></i> Salin</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE: VIRAL -->
+<div class="page" id="page-viral">
+  <div class="section-title">🔥 Bank Ide Viral & Hook</div>
+  <div class="section-sub">Temukan ide konten yang lagi trending. Klik "Pakai Ide" untuk langsung generate konten.</div>
+  <div class="filter-row">
+    <button class="filter-btn active" onclick="filterIdeas(this,'all')">Semua</button>
+    <button class="filter-btn" onclick="filterIdeas(this,'bisnis')">💼 Bisnis</button>
+    <button class="filter-btn" onclick="filterIdeas(this,'gaya hidup')">🌿 Gaya Hidup</button>
+    <button class="filter-btn" onclick="filterIdeas(this,'keuangan')">💰 Keuangan</button>
+    <button class="filter-btn" onclick="filterIdeas(this,'edukasi')">📚 Edukasi</button>
+    <button class="filter-btn" onclick="filterIdeas(this,'motivasi')">🚀 Motivasi</button>
+    <button class="filter-btn" onclick="filterIdeas(this,'teknologi')">💻 Teknologi</button>
+  </div>
+  <div class="ideas-grid" id="ideas-grid"></div>
+  <div class="panel" style="margin-top:1rem">
+    <div class="panel-title"><i class="ti ti-sparkles"></i> Generator Hook Custom</div>
+    <label>Topik kamu</label>
+    <input type="text" id="hook-topic" placeholder="Contoh: cara hemat listrik, investasi crypto, diet keto...">
+    <button class="btn-generate" onclick="generateHooks()" style="margin-top:1rem">
+      <i class="ti ti-wand"></i> Generate 5 Hook Viral
+    </button>
+    <div id="hook-results"></div>
+  </div>
+</div>
+
+<!-- PAGE: MONETIZE -->
+<div class="page" id="page-monetize">
+  <div class="section-title">💰 Panduan Monetisasi Media Sosial</div>
+  <div class="section-sub">Strategi terbukti untuk menghasilkan uang dari konten media sosialmu.</div>
+  <div class="mono-grid">
+    <div class="mono-card"><div class="mono-icon purple"><i class="ti ti-brand-tiktok" style="color:var(--accent3)"></i></div><div class="mono-title">TikTok Creator Fund</div><div class="mono-desc">Dapatkan bayaran dari TikTok langsung berdasarkan views. Minimal 10K followers & 100K views/30 hari.</div><div class="mono-earn">💵 Rp 150–500 per 1K views</div></div>
+    <div class="mono-card"><div class="mono-icon gold"><i class="ti ti-brand-instagram" style="color:var(--gold2)"></i></div><div class="mono-title">Instagram Reels Bonus</div><div class="mono-desc">Program bonus Instagram untuk kreator yang konsisten posting Reels dengan engagement tinggi.</div><div class="mono-earn">💵 Rp 500K–5jt per bulan</div></div>
+    <div class="mono-card"><div class="mono-icon green"><i class="ti ti-brand-youtube" style="color:#34d399"></i></div><div class="mono-title">YouTube AdSense</div><div class="mono-desc">Monetisasi video dengan iklan. Butuh 1000 subscribers & 4000 jam tayang atau 10jt views Shorts.</div><div class="mono-earn">💵 Rp 5–50 per views</div></div>
+    <div class="mono-card"><div class="mono-icon blue"><i class="ti ti-briefcase" style="color:#60a5fa"></i></div><div class="mono-title">Endorse & Sponsored Post</div><div class="mono-desc">Kerja sama dengan brand untuk promosi produk. Rate naik seiring jumlah followers & engagement rate.</div><div class="mono-earn">💵 Rp 500K–50jt per post</div></div>
+    <div class="mono-card"><div class="mono-icon purple"><i class="ti ti-school" style="color:var(--accent3)"></i></div><div class="mono-title">Jual Kelas Online</div><div class="mono-desc">Monetisasi keahlianmu dengan membuat kelas di Skillshare, Udemy, atau platform sendiri via link bio.</div><div class="mono-earn">💵 Rp 1jt–100jt per bulan</div></div>
+    <div class="mono-card"><div class="mono-icon gold"><i class="ti ti-link" style="color:var(--gold2)"></i></div><div class="mono-title">Afiliasi Marketing</div><div class="mono-desc">Promosikan produk orang lain, dapatkan komisi per penjualan. Cocok di semua platform.</div><div class="mono-earn">💵 Komisi 5–30% per sale</div></div>
+  </div>
+  <div class="calculator-box">
+    <div class="panel-title" style="margin-bottom:1.2rem"><i class="ti ti-calculator" style="color:var(--gold2)"></i> Kalkulator Penghasilan Estimasi</div>
+    <div class="calc-grid">
+      <div><label>Jumlah Followers</label><input type="number" id="calc-followers" placeholder="10000" oninput="calcEarning()"></div>
+      <div><label>Rata-rata Views per Post</label><input type="number" id="calc-views" placeholder="5000" oninput="calcEarning()"></div>
+      <div><label>Post per Bulan</label><input type="number" id="calc-posts" placeholder="12" oninput="calcEarning()"></div>
+      <div><label>Platform Utama</label>
+        <select id="calc-platform" onchange="calcEarning()">
+          <option value="instagram">Instagram</option>
+          <option value="tiktok">TikTok</option>
+          <option value="youtube">YouTube</option>
+        </select>
+      </div>
+    </div>
+    <div class="calc-result">
+      <div class="calc-result-num" id="calc-result-num">Rp 0</div>
+      <div class="calc-result-label">Estimasi penghasilan per bulan</div>
+    </div>
+    <p style="font-size:12px;color:var(--text3);margin-top:.8rem;text-align:center">*Estimasi berdasarkan rata-rata industri. Penghasilan aktual bisa berbeda.</p>
+  </div>
+</div>
+
+<!-- PAGE: AFFILIATE -->
+<div class="page" id="page-affiliate">
+  <div class="aff-hero">
+    <h2>💎 Program Afiliasi ContentForge</h2>
+    <p style="color:var(--text2);margin-bottom:1rem">Ajak teman bergabung, dapatkan komisi hingga <strong style="color:var(--gold2)">30%</strong> seumur hidup!</p>
+    <div class="aff-link-box">
+      <span id="aff-link">contentforge.ai/ref/USERKU123</span>
+      <button class="copy-btn" onclick="copyAffLink()"><i class="ti ti-copy"></i> Salin</button>
+    </div>
+  </div>
+  <div class="aff-stats">
+    <div class="aff-stat"><div class="aff-stat-num" style="color:var(--blue)">24</div><div class="aff-stat-label">Total Referral</div></div>
+    <div class="aff-stat"><div class="aff-stat-num" style="color:var(--green)">18</div><div class="aff-stat-label">Konversi Aktif</div></div>
+    <div class="aff-stat"><div class="aff-stat-num" style="color:var(--gold2)">Rp 1.8jt</div><div class="aff-stat-label">Total Komisi</div></div>
+    <div class="aff-stat"><div class="aff-stat-num" style="color:var(--accent3)">75%</div><div class="aff-stat-label">Conversion Rate</div></div>
+  </div>
+  <div class="aff-tiers" style="margin-bottom:2rem">
+    <div class="tier-card">
+      <div class="tier-name">🥉 Starter</div>
+      <div class="tier-commission">15%</div>
+      <div class="tier-desc">Komisi per pembayaran referral kamu selama mereka berlangganan aktif</div>
+      <div class="tier-req">0–10 referral aktif</div>
+    </div>
+    <div class="tier-card featured">
+      <div class="tier-badge">Tier Kamu</div>
+      <div class="tier-name">🥈 Silver</div>
+      <div class="tier-commission">20%</div>
+      <div class="tier-desc">Komisi lebih tinggi plus bonus bulanan untuk performa terbaik</div>
+      <div class="tier-req" style="color:var(--gold2)">11–50 referral aktif</div>
+    </div>
+    <div class="tier-card">
+      <div class="tier-name">🏆 Gold</div>
+      <div class="tier-commission">30%</div>
+      <div class="tier-desc">Komisi tertinggi, dukungan prioritas, dan akses fitur eksklusif</div>
+      <div class="tier-req">50+ referral aktif</div>
+    </div>
+  </div>
+  <div class="withdraw-panel">
+    <div class="panel-title"><i class="ti ti-wallet" style="color:var(--green)"></i> Cairkan Komisi</div>
+    <div class="balance-row">
+      <span class="balance-label">Saldo komisi tersedia</span>
+      <span class="balance-amount">Rp 1.800.000</span>
+    </div>
+    <label>Metode Pembayaran</label>
+    <div style="display:flex;gap:1rem;margin-bottom:1rem">
+      <button class="fmt-tab active" onclick="setPayMethod(this,'bank')">Transfer Bank</button>
+      <button class="fmt-tab" onclick="setPayMethod(this,'ewallet')">E-Wallet</button>
+    </div>
+    <div id="bank-section">
+      <label>Pilih Bank</label>
+      <div class="bank-grid" id="bank-grid"></div>
+    </div>
+    <div id="ewallet-section" style="display:none">
+      <label>Pilih E-Wallet</label>
+      <div class="ewallet-grid" id="ewallet-grid"></div>
+    </div>
+    <label>Nomor Rekening / Nomor HP</label>
+    <input type="text" id="account-num" placeholder="Masukkan nomor rekening atau HP">
+    <label>Nama Pemilik Rekening</label>
+    <input type="text" id="account-name" placeholder="Masukkan nama sesuai rekening">
+    <label>Jumlah Cairkan (min. Rp 100.000)</label>
+    <input type="number" id="withdraw-amount" placeholder="1800000">
+    <button class="btn-withdraw" onclick="submitWithdraw()">
+      <i class="ti ti-circle-arrow-down"></i> Cairkan Sekarang
+    </button>
+    <div class="divider"></div>
+    <p style="font-size:12px;color:var(--text3)">Pencairan diproses dalam 1–3 hari kerja. Minimum pencairan Rp 100.000. Tidak ada biaya admin.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast"><i class="ti ti-check" style="color:var(--green)"></i> <span id="toast-msg"></span></div>
+
+<script>
+const BANKS=[
+  {id:'bca',name:'BCA',color:'#4fa3e0'},{id:'bri',name:'BRI',color:'#f7941d'},
+  {id:'bni',name:'BNI',color:'#f59e0b'},{id:'mandiri',name:'Mandiri',color:'#60a5fa'},
+  {id:'cimb',name:'CIMB',color:'#f87171'},{id:'bsi',name:'BSI',color:'#34d399'},
+  {id:'btn',name:'BTN',color:'#f7941d'},{id:'danamon',name:'Danamon',color:'#f87171'},
+  {id:'permata',name:'Permata',color:'#60a5fa'},{id:'ocbc',name:'OCBC',color:'#f87171'},
+  {id:'maybank',name:'Maybank',color:'#fbbf24'},{id:'neo',name:'Bank Neo',color:'#c084fc'}
+];
+const EWALLETS=[
+  {id:'dana',name:'DANA',color:'#60a5fa'},{id:'ovo',name:'OVO',color:'#c084fc'},
+  {id:'gopay',name:'GoPay',color:'#34d399'},{id:'shopeepay',name:'ShopeePay',color:'#f87171'},
+  {id:'linkaja',name:'LinkAja',color:'#f87171'}
+];
+const IDEAS=[
+  {cat:'bisnis',type:'hot',title:'Rahasia UMKM Omzet Rp 100jt/Bulan',hook:'Bocoran strategi yang jarang dibicarakan pebisnis sukses...',views:'2.4M',tags:['bisnis','uang']},
+  {cat:'keuangan',type:'viral',title:'5 Kesalahan Finansial Usia 20an yang Bikin Miskin',hook:'Nomor 3 pasti pernah kamu lakuin tanpa sadar...',views:'1.8M',tags:['keuangan','investasi']},
+  {cat:'gaya hidup',type:'trend',title:'Pagi Ritual Orang Produktif vs Tidak Produktif',hook:'Bedanya cuma di 1 kebiasaan kecil ini...',views:'3.1M',tags:['produktivitas','pagi']},
+  {cat:'edukasi',type:'hot',title:'Cara Belajar 10x Lebih Cepat dengan Teknik Feynman',hook:'Ilmuwan paling jenius di dunia pakai cara ini...',views:'987K',tags:['belajar','tips']},
+  {cat:'motivasi',type:'viral',title:'Apa yang Terjadi Jika Kamu Konsisten 90 Hari',hook:'Transformasi ini tidak akan kamu percaya sebelumnya...',views:'4.2M',tags:['motivasi','habit']},
+  {cat:'teknologi',type:'trend',title:'7 AI Tools Gratis yang Gantikan Pekerjaan Desainer',hook:'Designer profesional sudah mulai panik karena ini...',views:'1.5M',tags:['AI','tools','gratis']},
+  {cat:'bisnis',type:'viral',title:'Jualan di TikTok Tanpa Modal, Ini Caranya',hook:'Teman saya penghasilan Rp 30jt sebulan tanpa stok...',views:'2.9M',tags:['tiktok','jualan']},
+  {cat:'keuangan',type:'hot',title:'Investasi Saham Modal Rp 10rb yang Ternyata Bisa',hook:'Platform ini izinkan kamu mulai dari harga segini...',views:'1.1M',tags:['saham','investasi']},
+  {cat:'gaya hidup',type:'trend',title:'Cara Tidur 6 Jam Tapi Lebih Segar dari 8 Jam',hook:'Bukan tentang lamanya, tapi kualitasnya. Begini caranya...',views:'2.2M',tags:['tidur','kesehatan']},
+];
+
+let currentFormat='carousel';
+let selectedStyle='Clay Art';
+let selectedBank=null;
+let selectedEwallet=null;
+let payMethod='bank';
+let generatedContent='';
+
+function showPage(id,el){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  el.classList.add('active');
+}
+function setFmt(el,fmt){
+  document.querySelectorAll('.fmt-tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');currentFormat=fmt;
+}
+function selectStyle(el){
+  document.querySelectorAll('.style-card').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  selectedStyle=el.querySelector('span').textContent;
+}
+async function generateContent(){
+  const idea=document.getElementById('content-idea').value.trim();
+  if(!idea){showToast('Masukkan ide konten terlebih dahulu!');return;}
+  const btn=document.getElementById('gen-btn');
+  btn.disabled=true;btn.innerHTML='<div class="spinner" style="width:20px;height:20px;border-width:2px"></div> Generating...';
+  const prev=document.getElementById('preview-area');
+  prev.innerHTML='<div class="loading"><div class="spinner"></div><div style="font-size:13px;color:var(--text2)">AI sedang membuat konten '+currentFormat+'...</div><div class="progress-bar"><div class="progress-fill"></div></div></div>';
+  const platform=document.getElementById('platform').value;
+  const audience=document.getElementById('audience').value;
+  const tone=document.getElementById('tone').value;
+  const prompt='Kamu adalah content creator expert. Buat konten '+currentFormat+' untuk '+platform+' tentang: "'+idea+'". Target: '+audience+'. Tone: '+tone+'. Style visual: '+selectedStyle+'.\n\nUntuk format CAROUSEL: buat 5 slide. Setiap slide dalam format:\nSLIDE [nomor]: [judul singkat]\nEMOJI: [1 emoji relevan]\nKONTEN: [isi konten slide, 2-3 kalimat]\n---\n\nUntuk format VIDEO SCRIPT: buat script pendek dengan struktur Hook → Value → CTA\nUntuk format REELS HOOK: buat 5 alternatif hook kalimat pembuka yang viral\nUntuk format CAPTION: buat caption lengkap dengan hashtag\n\nBuat dalam bahasa Indonesia yang natural dan engaging.';
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,messages:[{role:'user',content:prompt}]})
+    });
+    const data=await res.json();
+    const text=data.content?.map(i=>i.text||'').join('');
+    generatedContent=text;
+    renderContent(text);
+  }catch(e){
+    prev.innerHTML='<div style="text-align:center;color:var(--red)"><i class="ti ti-alert-circle" style="font-size:2rem;display:block;margin-bottom:.5rem"></i>Gagal generate. Pastikan API key sudah dikonfigurasi.</div>';
+  }
+  btn.disabled=false;btn.innerHTML='<i class="ti ti-sparkles"></i> Generate Konten AI';
+}
+function renderContent(text){
+  const prev=document.getElementById('preview-area');
+  const actBtns=document.getElementById('action-btns');
+  if(currentFormat==='carousel'){
+    const slides=text.split('---').filter(s=>s.trim());
+    let html='<div class="carousel-preview">';
+    slides.forEach((s,i)=>{
+      const lines=s.trim().split('\n').filter(l=>l.trim());
+      let title='',emoji='🎯',body='';
+      lines.forEach(l=>{
+        if(l.startsWith('SLIDE'))title=l.replace(/SLIDE \d+:/,'').trim();
+        else if(l.startsWith('EMOJI:'))emoji=l.replace('EMOJI:','').trim();
+        else if(l.startsWith('KONTEN:'))body=l.replace('KONTEN:','').trim();
+        else if(!title&&l.includes(':'))title=l.split(':').slice(1).join(':').trim();
+        else if(!body&&!l.startsWith('SLIDE')&&!l.startsWith('EMOJI'))body+=l+' ';
+      });
+      html+='<div class="slide"><div class="slide-num">Slide '+(i+1)+'</div><div class="slide-emoji">'+emoji+'</div><div class="slide-title">'+(title||'Slide '+(i+1))+'</div><div class="slide-body">'+(body.trim()||s.trim())+'</div></div>';
+    });
+    html+='</div>';
+    prev.innerHTML=html;
+  } else {
+    prev.innerHTML='<div style="padding:1.2rem;width:100%;font-size:14px;color:var(--text2);line-height:1.8;white-space:pre-wrap">'+text+'</div>';
+  }
+  actBtns.style.display='flex';
+}
+function regenerate(){generateContent();}
+function copyContent(){
+  if(generatedContent){navigator.clipboard.writeText(generatedContent);showToast('Konten berhasil disalin!');}
+}
+function filterIdeas(el,cat){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');renderIdeas(cat);
+}
+function renderIdeas(cat){
+  const grid=document.getElementById('ideas-grid');
+  const filtered=(!cat||cat==='all')?IDEAS:IDEAS.filter(i=>i.cat===cat);
+  grid.innerHTML=filtered.map(i=>'<div class="idea-card '+i.type+'"><div class="idea-niche">'+i.cat+'</div><div class="idea-title">'+i.title+'</div><div class="idea-hook">'+i.hook+'</div><div>'+i.tags.map(t=>'<span class="tag tag-purple">'+t+'</span>').join('')+'</div><div class="idea-meta" style="margin-top:8px"><span class="idea-views"><i class="ti ti-eye"></i> '+i.views+' views</span><button class="btn-use" onclick="useIdea(\''+i.title.replace(/'/g,"\\'")+'\')"">Pakai Ide ↗</button></div></div>').join('');
+}
+function useIdea(title){
+  document.getElementById('content-idea').value=title;
+  showPage('create',document.querySelectorAll('.nav-tab')[0]);
+  showToast('Ide dipilih! Klik Generate untuk membuat konten.');
+}
+async function generateHooks(){
+  const topic=document.getElementById('hook-topic').value.trim();
+  if(!topic){showToast('Masukkan topik terlebih dahulu!');return;}
+  const results=document.getElementById('hook-results');
+  results.innerHTML='<div style="text-align:center;padding:1.5rem;color:var(--text2)"><div class="spinner" style="margin:0 auto 1rem"></div>Generating hooks...</div>';
+  const prompt='Buat 5 hook kalimat pembuka yang viral untuk konten media sosial tentang: "'+topic+'". Format: nomor. kalimat hook. Bahasa Indonesia yang natural. Hanya 5 hook saja.';
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:500,messages:[{role:'user',content:prompt}]})});
+    const data=await res.json();
+    const text=data.content?.map(i=>i.text||'').join('');
+    const lines=text.split('\n').filter(l=>l.trim()&&/^\d/.test(l.trim()));
+    results.innerHTML='<div style="margin-top:1rem">'+lines.map(l=>'<div style="background:var(--bg3);border:1px solid var(--border);border-radius:9px;padding:12px 14px;margin-bottom:8px;font-size:14px;line-height:1.5;display:flex;justify-content:space-between;align-items:center;gap:1rem"><span>'+l+'</span><button onclick="useHookText(\''+encodeURIComponent(l.replace(/^\d+\.\s*/,''))+'\')" style="background:var(--accent);color:#fff;border:none;padding:5px 12px;border-radius:6px;font-size:12px;cursor:pointer;white-space:nowrap;font-family:var(--font-body)">Pakai</button></div>').join('')+'</div>';
+  }catch(e){results.innerHTML='<p style="color:var(--red);margin-top:1rem;font-size:13px">Gagal generate. Coba lagi.</p>';}
+}
+function useHookText(h){
+  document.getElementById('content-idea').value=decodeURIComponent(h);
+  showPage('create',document.querySelectorAll('.nav-tab')[0]);
+  showToast('Hook dipilih! Klik Generate untuk membuat konten.');
+}
+function calcEarning(){
+  const f=parseInt(document.getElementById('calc-followers').value)||0;
+  const v=parseInt(document.getElementById('calc-views').value)||0;
+  const p=parseInt(document.getElementById('calc-posts').value)||0;
+  const pl=document.getElementById('calc-platform').value;
+  let base=0;
+  if(pl==='tiktok')base=v*p*0.3;
+  else if(pl==='youtube')base=v*p*5;
+  else base=v*p*0.1+(f>10000?500000:0);
+  const endorseRate=f<10000?0:f<100000?500000:f<1000000?3000000:15000000;
+  const total=Math.round((base+endorseRate)/1000)*1000;
+  document.getElementById('calc-result-num').textContent='Rp '+total.toLocaleString('id-ID');
+}
+function renderBanks(){
+  document.getElementById('bank-grid').innerHTML=BANKS.map(b=>'<div class="bank-item" id="bank-'+b.id+'" onclick="selectBank(\''+b.id+'\')"><div class="bank-logo" style="color:'+b.color+'">'+b.name+'</div><span>'+b.name+'</span></div>').join('');
+}
+function renderEwallets(){
+  document.getElementById('ewallet-grid').innerHTML=EWALLETS.map(e=>'<div class="ew-item" id="ew-'+e.id+'" onclick="selectEwallet(\''+e.id+'\')"><div class="ew-logo" style="color:'+e.color+'">'+e.name+'</div><span>'+e.name+'</span></div>').join('');
+}
+function selectBank(id){
+  document.querySelectorAll('.bank-item').forEach(b=>b.classList.remove('sel'));
+  document.getElementById('bank-'+id)?.classList.add('sel');selectedBank=id;
+}
+function selectEwallet(id){
+  document.querySelectorAll('.ew-item').forEach(e=>e.classList.remove('sel'));
+  document.getElementById('ew-'+id)?.classList.add('sel');selectedEwallet=id;
+}
+function setPayMethod(el,method){
+  document.querySelectorAll('.fmt-tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');payMethod=method;
+  document.getElementById('bank-section').style.display=method==='bank'?'block':'none';
+  document.getElementById('ewallet-section').style.display=method==='ewallet'?'block':'none';
+}
+function submitWithdraw(){
+  const amount=parseInt(document.getElementById('withdraw-amount').value)||0;
+  const name=document.getElementById('account-name').value.trim();
+  const num=document.getElementById('account-num').value.trim();
+  if(!name||!num){showToast('Lengkapi data rekening terlebih dahulu!');return;}
+  if(amount<100000){showToast('Minimum pencairan Rp 100.000');return;}
+  if(payMethod==='bank'&&!selectedBank){showToast('Pilih bank tujuan!');return;}
+  if(payMethod==='ewallet'&&!selectedEwallet){showToast('Pilih e-wallet tujuan!');return;}
+  showToast('Pencairan Rp '+amount.toLocaleString('id-ID')+' sedang diproses! 1–3 hari kerja.');
+}
+function copyAffLink(){
+  navigator.clipboard.writeText('https://contentforge.ai/ref/USERKU123');
+  showToast('Link afiliasi berhasil disalin!');
+}
+function showToast(msg){
+  const t=document.getElementById('toast');
+  document.getElementById('toast-msg').textContent=msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+renderIdeas('all');
+renderBanks();
+renderEwallets();
+</script>
+</body>
+</html>
+HTMLEOF
+echo "Done"
